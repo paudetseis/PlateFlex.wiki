@@ -6,8 +6,8 @@ Packaged with this software is a set of topography, gravity and crustal structur
 
 Since those models are all defined using a different registration and grid sampling, we use GMT to manipulate the grids and produce consistent data sets to use with PlateFlex. We used GMT 5.4.1 in the following examples. These commands should be copied to a `bash` script file and executed from the terminal.
 
-WGM2012:
---------
+WGM2012
+-------
 
 These models are defined at a resolution of 2' with a gridline registration.
 
@@ -34,8 +34,8 @@ gmt grd2xyz Bouguer_NA.grd >> Bouguer_NA.xyz
 
 You can repeat these commands for the corresponding Free-air anomaly and Topography data.
 
-GEBCO:
-------
+GEBCO
+-----
 
 This model is defined on a very fine grid (15" resolution) with a gridline registration. We first resample the grid onto a 2' grid.
 
@@ -63,12 +63,12 @@ sed 's/^/# /g' header.txt > Bathy_PAC.xyz
 gmt grd2xyz Bathy_PAC.grd >> Bathy_PAC.xyz
 ```
 
-CRUST1.0:
----------
+CRUST1.0
+--------
 
 The CRUST1.0 model is defined on a very coarse grid (1 degree). This is not a problem as we only use those fields in the inversion step, and not in the calculation of the wavelet transform. However, we still require an identical grid specification, so the first step is to resample them on a fine grid using spline interpolation. 
 
-Note: You first need to extract the proper layer within CRUST1.0. For crustal thickness, the weblink contains a global grid of crustal thickness (crsthk.xyz). For the density layer, you will have to use the provided fortran code `getCN1xyz.f` and rename the file `xyz-ro6` to something like `crustal_density.xyz` (for example). Layer 6 corresponds to the upper crustal layer. See the weblink for details.
+**Note**: You first need to extract the proper layer within CRUST1.0. For crustal thickness, the weblink contains a global grid of crustal thickness (crsthk.xyz). For the density layer, you will have to use the provided fortran code `getCN1xyz.f` and rename the output file `xyz-ro6` to something like `crustal_density.xyz` (for example). Layer 6 corresponds to the upper crustal layer. See the weblink for details.
 
 ```bash
 # Set region and projection for North America
