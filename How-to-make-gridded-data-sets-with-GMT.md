@@ -4,7 +4,7 @@ Packaged with this software is a set of topography, gravity and crustal structur
 * The GEBCO model is used for the Bathymetry over the NW Pacific. 
 * The CRUST1.0 models are used to extract the crustal thickness and crustal density (corresponding to upper crust, or layer #6) over both North America and the NW Pacific.
 
-Since those models are all defined using a different registration and grid sampling, we use GMT to manipulate the grids and produce consistent data sets to use PlateFlex. We used GMT 5.4.1 in the following examples.
+Since those models are all defined using a different registration and grid sampling, we use GMT to manipulate the grids and produce consistent data sets to use with PlateFlex. We used GMT 5.4.1 in the following examples.
 
 WGM2012:
 --------
