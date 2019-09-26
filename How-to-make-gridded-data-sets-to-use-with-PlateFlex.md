@@ -93,6 +93,6 @@ gmt grdproject crust_thickness_2m.grd -Gcrust_thickness.grd $proj $reg -D10 -Fk
 
 # Dump grid onto ASCII file with header
 gmt grdinfo -C crust_thickness.grd > header.txt
-sed 's/^/# /g' header.txt > Crust_thickness_PAC.xyz 
-gmt grd2xyz crust_thickness.grd >> Crust_thickness_PAC.xyz
+sed 's/^/# /g' header.txt > crustal_thickness_PAC.xyz 
+gmt grd2xyz crust_thickness.grd >> crustal_thickness_PAC.xyz
 ```
