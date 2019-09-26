@@ -12,7 +12,8 @@ WGM2012:
 These models are defined at a resolution of 2' with a gridline registration.
 
 ```bash
-# Set region and projection for North America. Use a transverse mercator with a central meridian of -95 degrees to minimize high-latitude distortions.
+# Set region and projection for North America. Use a transverse mercator 
+# with a central meridian of -95 degrees to minimize high-latitude distortions.
 reg=-R-125/13/-28/58+r
 proj=-JT-95/3i
 
@@ -39,7 +40,8 @@ GEBCO:
 This model is defined on a very fine grid (15" resolution) with a gridline registration. We first resample the grid onto a 2' grid.
 
 ```bash
-# Set region and projection for NW Pacific - here we use a regular Mercator since it straddles the equator.
+# Set region and projection for NW Pacific - here we use a regular 
+# Mercator since it straddles the equator.
 reg=-R145/215/-15/45
 proj=-JM3i
 
