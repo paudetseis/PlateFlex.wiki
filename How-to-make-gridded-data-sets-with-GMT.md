@@ -1,1 +1,64 @@
-Welcome to the PlateFlex wiki!
+Packaged with this software is a set of topography, gravity and crustal structure data that are easily imported into the PlateFlex package. Those data sets have been produced using GMT from global grids of data from the [WGM2012](http://bgi.omp.obs-mip.fr/data-products/Grids-and-models/wgm2012), [GEBCO](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) and [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) models. 
+
+* The WGM2012 models are used to extract Topography, Bouguer and Free-air anomaly data over North America, and Free-air anomaly data over the NW Pacific.
+* The GEBCO model is used for the Bathymetry over the NW Pacific. 
+* The CRUST1.0 models are used to extract the crustal thickness and crustal density (corresponding to upper crust, or layer #6) over both North America and the NW Pacific.
+
+Since those models are all defined using a different registration and grid sampling, we use GMT to manipulate the grids and produce consistent data sets to use PlateFlex. We used GMT 5.4.1 in the following examples.
+
+WGM2012:
+--------
+
+These models are defined at a resolution of 2' with a gridline registration.
+
+```bash
+# Set region and projection for North America. Use a transverse mercator to minimize high-latitude distortions.
+reg=-R-125/13/-28/58+r
+proj=-JT-95/3i
+
+# Bouguer anomaly data
+#---------------------
+
+# Make map of region
+ps=Bouguer_NA.ps
+gmt grdimage WGM2012_Bouguer_ponc_2min.grd $reg $proj -K -P \
+            -B10WSne -CPALET_WGM_Bouguer_Global.cpt -X1.5i -Y1.25i > $ps
+gmt psscale -CPALET_WGM_Bouguer_Global.cpt -DJRM+o0.25i/0+e+mc -R -J -O >> $ps
+
+# Project onto Cartesian grid with sampling interval of 20 km
+gmt grdproject WGM2012_Bouguer_ponc_2min.grd -GBouguer_NA.grd $proj $reg -D20 -Fk
+
+# Save grid information as header for use with PlateFlex software
+gmt grdinfo -C Bouguer_NA.grd > header.txt
+sed 's/^/# /g' header.txt > Bouguer_NA.xyz 
+gmt grd2xyz Bouguer_NA.grd >> Bouguer_NA.xyz
+```
+
+You can do the same for the Free-air anomaly and Topography data.
+
+GEBCO:
+------
+
+This model is defined on a very fine grid (15" resolution) with a pixel registration. We first resample the grid onto a 2" grid, change the grid registration and make a cartesian grid.
+
+```bash
+# Set region and projection for NW Pacific - here we use a regular Mercator since it straddles the equator.
+reg=-R145/215/-15/45
+proj=-JM3i
+
+gmt grdsample GEBCO_2019.nc -GGEBCO_resampled_2m.grd -I2m -R-180/180/-90/90 -T
+
+# Make map of region
+ps=Bathy_PAC.ps
+gmt grdimage GEBCO_resampled_2m.grd $reg $proj -K -P \
+            -B10WSne -CPALET_WGM_ETOPO1_Global.cpt -X1.5i -Y1.25i > $ps
+gmt psscale -CPALET_WGM_ETOPO1_Global.cpt -DJRM+o0.25i/0+e+mc -R -J -O >> $ps
+
+# Project onto Cartesian grid
+gmt grdproject GEBCO_resampled_2m.grd -GBathy_PAC.grd $proj $reg -D10 -Fk
+
+# Dump grid onto ASCII file with header
+gmt grdinfo -C Bathy_PAC.grd > header.txt
+sed 's/^/# /g' header.txt > Bathy_PAC.xyz 
+gmt grd2xyz Bathy_PAC.grd >> Bathy_PAC.xyz
+```
