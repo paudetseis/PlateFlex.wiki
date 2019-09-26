@@ -1,4 +1,4 @@
-Packaged with this software is a set of topography, gravity and crustal structure data that are easily imported into the PlateFlex package. Those data sets have been produced using GMT from global grids of data from the [WGM2012](http://bgi.omp.obs-mip.fr/data-products/Grids-and-models/wgm2012), [GEBCO](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) and [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) models. 
+Packaged with this software is a set of topography, gravity and crustal structure data that are easily imported into the PlateFlex package. Those data sets have been produced by processing global grids of data from the [WGM2012](http://bgi.omp.obs-mip.fr/data-products/Grids-and-models/wgm2012), [GEBCO](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) and [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) models using [GMT](https://www.generic-mapping-tools.org). 
 
 * The WGM2012 models are used to extract Topography, Bouguer and Free-air anomaly data over North America, and Free-air anomaly data over the NW Pacific.
 * The GEBCO model is used for the Bathymetry over the NW Pacific. 
