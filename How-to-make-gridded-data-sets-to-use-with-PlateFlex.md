@@ -12,12 +12,9 @@ WGM2012:
 These models are defined at a resolution of 2' with a gridline registration.
 
 ```bash
-# Set region and projection for North America. Use a transverse mercator to minimize high-latitude distortions.
+# Set region and projection for North America. Use a transverse mercator with a central meridian of -95 degrees to minimize high-latitude distortions.
 reg=-R-125/13/-28/58+r
 proj=-JT-95/3i
-
-# Bouguer anomaly data
-#---------------------
 
 # Make map of region
 ps=Bouguer_NA.ps
@@ -39,14 +36,15 @@ You can repeat these commands for the corresponding Free-air anomaly and Topogra
 GEBCO:
 ------
 
-This model is defined on a very fine grid (15" resolution) with a pixel registration. We first resample the grid onto a 2" grid, change the grid registration and make a cartesian grid.
+This model is defined on a very fine grid (15" resolution) with a gridline registration. We first resample the grid onto a 2' grid.
 
 ```bash
 # Set region and projection for NW Pacific - here we use a regular Mercator since it straddles the equator.
 reg=-R145/215/-15/45
 proj=-JM3i
 
-gmt grdsample GEBCO_2019.nc -GGEBCO_resampled_2m.grd -I2m -R-180/180/-90/90 -T
+# Resample on a 2' grid
+gmt grdsample GEBCO_data/GEBCO_2019.nc -GGEBCO_resampled_2m.grd -I2m -Rd
 
 # Make map of region
 ps=Bathy_PAC.ps
@@ -61,4 +59,38 @@ gmt grdproject GEBCO_resampled_2m.grd -GBathy_PAC.grd $proj $reg -D10 -Fk
 gmt grdinfo -C Bathy_PAC.grd > header.txt
 sed 's/^/# /g' header.txt > Bathy_PAC.xyz 
 gmt grd2xyz Bathy_PAC.grd >> Bathy_PAC.xyz
+```
+
+CRUST1.0:
+---------
+
+The CRUST1.0 model is defined on a very coarse grid (1 degree). This is not a problem as we only use those fields in the inversion step, and not in the calculation of the wavelet transform. However, we still require an identical grid specification, so the first step is to resample them on a fine grid using spline interpolation. 
+
+Note: You first need to extract the proper layer within CRUST1.0. For crustal thickness, the weblink contains a global grid of crustal thickness (crsthk.xyz). For the density layer, you will have to use the provided fortran code `getCN1xyz.f` and rename the file `xyz-ro6` to something like `crustal_density.xyz` (for example). Layer 6 corresponds to the upper crustal layer. See the weblink for details.
+
+```bash
+# Set region and projection for North America
+reg=-R145/215/-15/45
+proj=-JM3i
+
+# Crustal thickness data
+#-----------------------
+
+gmt xyz2grd crsthk.xyz -Gcrust_thickness_1deg.grd -Rd -I1 -r 
+gmt grdsample crust_thickness_1deg.grd -Gcrust_thickness_2m.grd -Rg -I2m -T
+
+# Make map of region
+ps=Crust_thick_PAC.ps
+gmt makecpt -Chaxby -T5/30/1 > crust.cpt
+gmt grdimage crust_thickness_2m.grd $reg $proj -K -P \
+            -B10WSne -Ccrust.cpt -X1.5i -Y1.25i > $ps
+gmt psscale -Ccrust.cpt -DJRM+o0.25i/0+e+mc -R -J -O >> $ps
+
+# Project onto Cartesian grid
+gmt grdproject crust_thickness_2m.grd -Gcrust_thickness.grd $proj $reg -D10 -Fk
+
+# Dump grid onto ASCII file with header
+gmt grdinfo -C crust_thickness.grd > header.txt
+sed 's/^/# /g' header.txt > Crust_thickness_PAC.xyz 
+gmt grd2xyz crust_thickness.grd >> Crust_thickness_PAC.xyz
 ```
