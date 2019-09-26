@@ -75,11 +75,11 @@ Note: You first need to extract the proper layer within CRUST1.0. For crustal th
 reg=-R145/215/-15/45
 proj=-JM3i
 
-# Crustal thickness data
-#-----------------------
+# Create 2 .grd file from the ASCII data
+gmt xyz2grd crsthk.xyz -Gcrust_thickness_1deg.grd -Rd -I1 -T
 
-gmt xyz2grd crsthk.xyz -Gcrust_thickness_1deg.grd -Rd -I1 -r 
-gmt grdsample crust_thickness_1deg.grd -Gcrust_thickness_2m.grd -Rg -I2m -T
+# Resample on a 2' grid using spline interpolation
+gmt grdsample crust_thickness_1deg.grd -Gcrust_thickness_2m.grd -nb -Rg -I2m
 
 # Make map of region
 ps=Crust_thick_PAC.ps
